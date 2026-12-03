@@ -17,7 +17,7 @@ Fall 2025 – January 2026  <br>
 
 ### Notebooks
 
-[PHASE II - Part I: Time Series & Spectral Analysis (FFT) with Wiener Denoising](https://github.com/DrStef/Bearing-Fault-Early-Detection-with-Custom-DSP-Features_v01/blob/main/NASA_Bearing_Time_Series%26Spectral_Analysis_v00.ipynb) 
+[PHASE II - Part I: Time Series & Spectral Analysis (FFT) with Wiener Denoising](https://github.com/DrStef/Bearing-Fault-Early-Detection-with-Custom-DSP-Features_v01/blob/main/NASA_Bearing_Time_Series_and_Spectral_Analysis_v00.ipynb) 
 
 Time series analysis, spectral insights (FFT), Wiener denoising, LSTM on STD/kurtosis.
   
