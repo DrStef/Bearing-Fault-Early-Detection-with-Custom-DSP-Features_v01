@@ -44,6 +44,56 @@ Wiener denoising + custom bTSTFT enables very early fault detection (~57 surfram
 
 
 
+<div align="center">
+<h1>PHASE III — NASA Bearing Dataset 2 (Bearing 1)</h1>
+<h1> Early Anomaly Detection with Cross-Covariance of STFT (cC-STFT)</h1>
+</div>
+
+In Phase III, we extend our physics-informed signal processing framework to **NASA IMS Bearing Dataset 2 (Bearing 1)** using a two-channel **Cross-Covariance STFT (`cC-STFT`)** representation paired with a **Convolutional Autoencoder (`cae_256`)** and a unilateral **CUSUM** change-point detector.
+
+---
+
+### 1. Methodology & Signal Processing Pipeline
+
+1. **Upstream Wiener Denoising:** Broadband background noise is suppressed prior to time-frequency decomposition to stabilize the healthy baseline regime.
+2. **Multi-Band Cross-Covariance (`cC-STFT`):** Cross-covariances are computed across four spectral sub-bands (`cov12`, `cov13`, `cov14`, `cov23`) and assembled into a `256 × 256 × 2` block tensor:
+   * **Channel 0 — Log-Magnitude (`log10`):** $\log_{10}(|\text{cov}_{ij}| + \varepsilon)$, capturing cross-band energy coupling (with optional light 2D Gaussian smoothing to attenuate residual estimation grain).
+   * **Channel 1 — Unwrapped Phase (`unwrap`):** $\text{unwrap}(\angle \text{cov}_{ij})$, preserving continuous inter-band phase coherence without $2\pi$ wrapping discontinuities.
+3. **Convolutional Autoencoder (`cae_256`) & Unilateral CUSUM:** Trained exclusively on healthy baseline super-frames (`60–80` epochs) with strict train/test scaling isolation; reconstruction MSE deviations are accumulated via a unilateral **CUSUM** statistic calibrated against healthy quantiles (`[p5, p95]`).
+
+---
+
+### 2. Key Detection Results (`256 × 256` Reference Pipeline)
+
+* **Early Anomaly Onset:** Unilateral CUSUM triggers an initial early warning at **super-frame 345** (`343–345` across repeated runs).
+* **Sustained Precursor Streak:** Immediately followed by a continuous **30-frame** alarm streak across **super-frames 351–380**, clearly preceding macroscopic failure.
+* **Severe Escalation:** Secondary persistent escalation confirmed at **super-frame 536+**.
+* **Magnitude Smoothing (`256 × 256` Gaussian Blur):** Applying a light 2D Gaussian blur (`sigma ≈ 0.8`) to the assembled `log10` magnitude blocks yields a flat, steady CUSUM plateau strictly above threshold from **super-frames 342 to 370**.
+
+---
+
+### 3. Ablation & Comparative Studies
+
+| Configuration | Input | Resolution | Detection Behavior | Key Takeaway |
+| :--- | :--- | :---: | :--- | :--- |
+| **cC-STFT + `cae_256` (Reference)** | **Wiener-denoised** | `256 × 256 × 2` | Early onset at **345**, continuous **30-frame** streak (**351–380**), escalation at **536+** | Captures cross-band energy & phase coherence early with low false alarms |
+| **cC-STFT (Blurred Mag) + `cae_256`** | **Wiener-denoised** | `256 × 256 × 2` | Steady, constant CUSUM plateau above threshold across **342–370** | Light spatial smoothing on `log10` magnitude stabilizes the alarm plateau |
+| **cC-STFT + `cae_256` (No Denoising)** | **Raw (Noisy)** | `256 × 256 × 2` | Skewed MSE distribution (`mean` shifted above `[p5, p95]` center), erratic upward spikes & frequent CUSUM false alarms | Upstream denoising is essential to suppress incoherent broadband transients |
+| **Standard STFT + `cae_256`** | **Wiener-denoised** | `256 × 256` | Scattered/isolated alerts around **330** and **400**; persistent alarm delayed until **~480** | Cross-covariance and unwrapped phase provide earlier, sustained precursor detection |
+
+---
+
+### 4. Repository Artifacts (`Phase III`)
+
+* **Reference Notebook:** `cC-STFT_256x256_Wiener.ipynb` *(update with exact filename)*
+* **Saved Models:** `cae_256` checkpoints (`v50`–`v53`) and `cae_128` (`128 × 128` compact variant)
+* **Figures:** Reconstruction MSE envelope (`[p5, p95]`), unilateral CUSUM detection curve, and `256 × 256` `cC-STFT` magnitude/phase maps (`figures/`)
+
+---
+
+*Note: Original conceptual design, DSP architecture, and experimental validation by the author; documentation and code structuring assisted by AI.*
+
+
 
 
 <div align="center">
