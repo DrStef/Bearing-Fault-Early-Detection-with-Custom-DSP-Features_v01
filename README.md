@@ -84,6 +84,72 @@ Finally, AI is very flexible when fed dense, structured representations that exp
 * **Severe Escalation:** Secondary persistent escalation confirmed at **super-frame 536+**.
 * **Magnitude Smoothing (`256 × 256` Gaussian Blur):** Applying a light 2D Gaussian blur (`sigma ≈ 0.8`) to the assembled `log10` magnitude blocks yields a flat, steady CUSUM plateau strictly above threshold from **super-frames 342 to 370**.
 
+
+### 3. Results
+
+This section summarizes the key visual and quantitative results obtained from the pipeline on the Wiener-denoised signal (Part I) using the custom cC-STFT transform and CNN autoencoder.
+
+#### Example of cC-STFT Transform
+
+The following image shows a representative cC-STFT matrix (magnitude + phase) from a super-frame (or surframe) in the healthy zone. Note in each block, the symmetry with respect to the main diagonal, a natural property arising from the real-valued input signal and the Hermitian symmetry of its Fourier transform.
+
+<div style="text-align: center;">
+<img src="4CrosCov_STFT_illustration.png" alt="Example cCSTFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+</div>
+<div style="text-align: center;">
+<i>Figure 1: Example of a precomputed cC-STFT transform (256×256×2) from a surframe 510.</i>
+</div>
+
+#### Reconstruction MSE on Test Set
+
+The reconstruction error (MSE per surframe) on the test portion (frames 300–800) shows a clear early deviation starting around frame 460–470, with a strong and sustained excursion above the threshold.
+
+<div style="text-align: center;">
+<img src="reconstruction_MSE.png" alt="MSE Reconstruction" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+</div>
+<div style="text-align: center;">
+<i>Figure 2: MSE per surframe on train set and test set (300–800), <br> with P15/P85 healthy band (green) and early persistent deviation at ~460–470</i>
+</div>
+
+
+#### CUSUM on MSE for Anomaly Detection
+
+CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~340–470, providing a robust statistical alarm signal well before traditional metrics.
+
+<div style="text-align: center;">
+<img src="CUSUM.png" alt="CUSUM on MSE" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+</div>
+<div style="text-align: center;">
+<i>Figure 3: CUSUM on MSE per surframe, showing early and persistent alarm at ~351-380.</i>
+</div>
+
+
+
+### Summary of Key Detection Results
+
+* **Early onset:** First threshold crossing at super-frame **345**.
+* **Sustained degradation regime:** Continuous alarm streak of **30 super-frames** from **351 to 380**, ruling out a brief transient fluctuation.
+* **Later escalation:** A second sustained alarm sequence begins at super-frame **536** and continues past **543**.
+
+
+
+
+1. **Signal Acquisition & Framing:** Vibration time-series segmented into fixed windows and averaged over sliding super-frames to mitigate inter-frame variance across 10-minute intervals.
+2. **Custom Time-Frequency Representation:** Computation of `256 × 256` covariance magnitude and unwrapped phase maps.
+3. **Strict Chronological Split & Scaling:** `Train / Val / Test` split enforced **before** feature scaling; scalers fitted exclusively on healthy `X_train_raw`.
+4. **2D Convolutional Autoencoder:** Unsupervised reconstruction of healthy time-frequency patterns; frame-wise MSE computed across the full run-to-failure trajectory.
+5. **CUSUM Change-Point Calibration:** Thresholding and persistence logic calibrated solely on `val_mse` to suppress transient false alarms while locking onto early degradation.
+
+
+
+
+
+
+
+
+
+
+
 ---
 
 ### 3. Ablation & Comparative Studies
