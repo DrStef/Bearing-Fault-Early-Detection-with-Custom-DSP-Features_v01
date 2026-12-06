@@ -51,6 +51,16 @@ Wiener denoising + custom bTSTFT enables very early fault detection (~57 surfram
 
 In Phase III, we extend our physics-informed signal processing framework to **NASA IMS Bearing Dataset 2 (Bearing 1)** using a two-channel **Cross-Covariance STFT (`cC-STFT`)** representation paired with a **Convolutional Autoencoder (`cae_256`)** and a unilateral **CUSUM** change-point detector.
 
+**update, December 2026**
+
+This Phase III completes the early bearing fault detection cycle. <br> 
+Rather than "zooming" into a narrow frequency band like in Phase II, it relies on a global transform built on frequency-band subbanding across the full spectrum (every 128 points), auto-covariance and selected cross-covariance computations across sub-bands, and the assembly of 4 covariance blocks into two 256 × 256 matrices (magnitude and phase). <br>
+**The methodology is open and shared.**
+
+**Small-Sample Challenge:** Training relies on only 250 samples from the dataset. Rather than resorting to artificial data augmentation, we chose an advanced time-frequency transform designed to handle data scarcity and expose an incipient deviation early—well ahead of later failure milestones.
+
+**Smoothing:** Following Phase II, a sliding window of 3 or 5 frames is applied across the dataset to mitigate frame-to-frame fluctuations from 10-minute acquisition intervals. The model was successfully trained and evaluated on 980 super-frames with f5 = 5 frames, and this parameter can be modified directly at the top of the script.
+
 ---
 
 ### 1. Methodology & Signal Processing Pipeline
