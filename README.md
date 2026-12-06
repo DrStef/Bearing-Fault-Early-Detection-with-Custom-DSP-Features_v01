@@ -34,14 +34,16 @@ Time series analysis, spectral insights (FFT), Wiener denoising, LSTM on STD/kur
 
 Loading precomputed bTSTFT tensors, autoencoder training, MSE reconstruction, mse std scoring, and cusum for robust early detection.
 
-### Data (large files)
+### Datasets (large files)
 
 Precomputed tensors and plots (>1 GB) are hosted on Google Drive (public access):
 
 - **Full dataset folder**:(https://drive.google.com/drive/folders/1zNxtHWyyTWtbG5AA7F6vE-u5J1OMWK4W?usp=sharing)
 
 Contains:
-- data_array_Wiener.npy (Wiener-denoised signal)
+- `data_array` (`nasa_set2_data.npy`): raw vibration signals across all 4 bearing channels.
+- `data_array_wiener` (`data_array_Wiener_v10.npy`): Bearing 1 signal denoised with a Wiener gain filter.
+- `data_array_EM` (`data_array_EM_v10.npy`): Bearing 1 signal denoised with Ephraim-Malah suppression.
 - btstft_magnitude.npy & btstft_phase.npy (980 × 256 × 256)
 
 Note: The custom bTSTFT method remains confidential. For details, please contact me.
