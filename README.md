@@ -61,6 +61,20 @@ In Phase III, we extend our physics-informed signal processing framework to **NA
    * **Channel 1 — Unwrapped Phase (`unwrap`):** $\text{unwrap}(\angle \text{cov}_{ij})$, preserving continuous inter-band phase coherence without $2\pi$ wrapping discontinuities.
 3. **Convolutional Autoencoder (`cae_256`) & Unilateral CUSUM:** Trained exclusively on healthy baseline super-frames (`60–80` epochs) with strict train/test scaling isolation; reconstruction MSE deviations are accumulated via a unilateral **CUSUM** statistic calibrated against healthy quantiles (`[p5, p95]`).
 
+#### Why Cross-Covariance Across Frequency Sub-Bands?
+
+Coming from a math and signal processing background rather than domain-specific bearing diagnostics, the first naive instinct when seeing all those spectral peaks is to look at cross-correlation—including phase.
+
+A rotating bearing generates vibration signatures structured around discrete spectral lines and harmonics tied to shaft speed and defect kinematics. Under healthy operating conditions at a roughly constant rotational speed, the structural relationships—both magnitude coupling and phase coherence—between these spectral lines remain stable. Computing cross-covariance across frequency sub-bands captures those inter-harmonic interactions directly while producing a dense `256 × 256` two-channel representation (magnitude and unwrapped phase) that populates the image grid much more richly than a standard STFT alone, making subtle early deviations far easier for a convolutional autoencoder and **CUSUM** detector to catch.
+
+Because the pipeline reconstructs the feature representation rather than inverting back to the raw time-domain waveform, feature transforms do not need to be restricted to invertible or classical bases such as a standard STFT or CWT. This freedom allows experimenting with custom transforms tailored to early deviation detection. Combining sub-band cross-covariance to track structural shifts and phase drifts while densely populating the autoencoder input grid is one effective solution. But many related transforms can be designed in the same spirit.
+
+Finally, AI is very flexible when fed dense, structured representations that expose subtle magnitude and phase relationships hard to capture with purely deterministic rules. Rather than relying on hand-crafted thresholds alone, the network learns what healthy structure looks like across the grid and highlights early deviations that might otherwise go unnoticed.
+
+**Related Literature & Conceptual Context:**
+* **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
+* **Spectral Correlation & Cyclostationarity in Bearing Diagnostics:** R. B. Randall, J. Antoni, and S. Chobsaard, *"The relationship between spectral correlation and envelope analysis in the diagnostics of bearing faults and other cyclostationary machine signals,"* *Mechanical Systems and Signal Processing* (MSSP), Sept. 2001 (DOI: `10.1006/mssp.2001.1415`).
+
 ---
 
 ### 2. Key Detection Results (`256 × 256` Reference Pipeline)
