@@ -36,7 +36,7 @@ Loading precomputed bTSTFT tensors, autoencoder training, MSE reconstruction, ms
 
 ### Datasets (large files)
 
-Precomputed tensors and plots (>1 GB) are hosted on Google Drive (public access):
+Precomputed tensors and plots (>1 GB) are hosted on **Google Drive** (public access):
 
 - **Full dataset folder**:(https://drive.google.com/drive/folders/1zNxtHWyyTWtbG5AA7F6vE-u5J1OMWK4W?usp=sharing)
 
