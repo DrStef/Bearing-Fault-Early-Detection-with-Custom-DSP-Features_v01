@@ -142,14 +142,6 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 
 
 
-
-
-
-
-
-
-
-
 ---
 
 ### 3. Ablation & Comparative Studies
@@ -174,7 +166,9 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 *Note: Original conceptual design, DSP architecture, and experimental validation by the author; documentation and code structuring assisted by AI.*
 
 
-
+<br>
+<br>
+<br>
 
 <div align="center">
 <h1>PHASE II - NASA Bearing Dataset 2 - Bearing 1 </h1>
