@@ -17,6 +17,15 @@ Fall 2025 – January 2026  <br>
 
 ### Notebooks
 
+[PHASE III: Bearing Fault Early Detection with Cross-Covariance on STFT]() 
+
+This notebook is self-contained once the pre-saved NumPy inputs from **Notebook I** are available in Google Drive under `Datasets`:
+- `data_array` (`nasa_set2_data.npy`): raw vibration signals across all 4 bearing channels.
+- `data_array_wiener` (`data_array_Wiener_v10.npy`): Bearing 1 signal denoised with a Wiener gain filter.
+- `data_array_EM` (`data_array_EM_v10.npy`): Bearing 1 signal denoised with Ephraim-Malah suppression.
+
+When run end-to-end, the notebook computes the `cC-STFT` representations, trains the autoencoder model, and runs MSE post-processing followed by unilateral **CUSUM** anomaly detection on the reconstruction MSE.
+
 [PHASE II - Part I: Time Series & Spectral Analysis (FFT) with Wiener Denoising](https://github.com/DrStef/Bearing-Fault-Early-Detection-with-Custom-DSP-Features_v01/blob/main/NASA_Bearing_Time_Series_and_Spectral_Analysis_v00.ipynb) 
 
 Time series analysis, spectral insights (FFT), Wiener denoising, LSTM on STD/kurtosis.
