@@ -127,7 +127,7 @@ Comparison with a 256x256 STFT
 
 <div align="center">
 <div style="text-align: center;">
-<img src="Scaled_STFT_example.png" alt="Example STFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+<img src="pictures/Scaled_STFT_example.png" alt="Example STFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
 <i>Example of a scaled STFT transform (256×256×2) from a surframe.</i>
