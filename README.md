@@ -50,7 +50,8 @@ Contains:
 Note: The custom bTSTFT method remains confidential. For details, please contact me.
 
 ### Quick Summary
-Wiener denoising + custom bTSTFT enables very early fault detection (~57 surframes / ~285 frames ahead of traditional metrics). See Phase II for the core detection pipeline.
+* **Phase III (`cC-STFT` — Primary Highlight):** Upstream Wiener denoising paired with a two-channel sub-band cross-covariance STFT (`cC-STFT`, $256 \times 256 \times 2$) and a 2D convolutional autoencoder (`cae_256`) + unilateral CUSUM flags incipient degradation around super-frames **340–350** (first alert at **345**, followed by a sustained 30-frame precursor streak from **351–380** and escalation from **536+**).
+* **Phase II (`bTSTFT` — Core Baseline Pipeline):** Wiener denoising + custom `bTSTFT` enables very early fault detection (~57 super-frames / ~285 frames ahead of traditional metrics). See **Phase II** for the core detection pipeline and **Phase III** for the multi-band cross-covariance extension.
 
 <br><br><br>
 
