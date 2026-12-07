@@ -17,7 +17,7 @@ Fall 2025 – January 2026  <br>
 
 ### Notebooks
 
-[PHASE III: Bearing Fault Early Detection with Cross-Covariance on STFT]() 
+[PHASE III: Bearing Fault Early Detection with Cross-Covariance on STFT](NASA_Bearing_cC_STFT_f5_Wiener_4bands_v5.ipynb) 
 
 This notebook is self-contained once the pre-saved NumPy inputs from **Notebook I** are available in Google Drive under `Datasets`:
 - `data_array` (`nasa_set2_data.npy`): raw vibration signals across all 4 bearing channels.
