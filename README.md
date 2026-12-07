@@ -190,7 +190,6 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 | Configuration | Input | Resolution | Detection Behavior | Key Takeaway |
 | :--- | :--- | :---: | :--- | :--- |
 | **cC-STFT + `cae_256` (Reference)** | **Wiener-denoised** | `256 × 256 × 2` | Early onset at **345**, continuous **30-frame** streak (**351–380**), escalation at **536+** | Captures cross-band energy & phase coherence early with low false alarms |
-| **cC-STFT (Blurred Mag) + `cae_256`** | **Wiener-denoised** | `256 × 256 × 2` | Steady, constant CUSUM plateau above threshold across **342–370** | Light spatial smoothing on `log10` magnitude stabilizes the alarm plateau |
 | **cC-STFT + `cae_256` (No Denoising)** | **Raw (Noisy)** | `256 × 256 × 2` | Skewed MSE distribution (`mean` shifted above `[p5, p95]` center), erratic upward spikes & frequent CUSUM false alarms | Upstream denoising is essential to suppress incoherent broadband transients |
 | **Standard STFT + `cae_256`** | **Wiener-denoised** | `256 × 256` | Scattered/isolated alerts around **330** and **400**; persistent alarm delayed until **~480** | Cross-covariance and unwrapped phase provide earlier, sustained precursor detection |
 
@@ -198,7 +197,7 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 
 ### 4. Repository Artifacts (`Phase III`)
 
-* **Reference Notebook:** `cC-STFT_256x256_Wiener.ipynb` *(update with exact filename)*
+* **Reference Notebook:** `NASA_Bearing_cC_STFT_f5_Wiener_4bands_v5.ipynb` 
 * **Saved Models:** `cae_256` checkpoints (`v50`–`v53`) and `cae_128` (`128 × 128` compact variant)
 * **Figures:** Reconstruction MSE envelope (`[p5, p95]`), unilateral CUSUM detection curve, and `256 × 256` `cC-STFT` magnitude/phase maps (`figures/`)
 
