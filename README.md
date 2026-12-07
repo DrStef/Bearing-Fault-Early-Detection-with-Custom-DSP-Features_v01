@@ -68,7 +68,7 @@ This Phase III completes the early bearing fault detection cycle. <br>
 Rather than "zooming" into a narrow frequency band like in Phase II, it relies on a global transform built on frequency-band subbanding across the full spectrum (every 128 points), selected cross-covariance computations across sub-bands, and the assembly of 4 covariance blocks into two 256 × 256 matrices (magnitude and phase). <br>
 **The methodology is open and shared.**
 
-**Small-Sample Challenge:** Training relies on only 250 samples from the dataset. Rather than resorting to artificial data augmentation, we chose an advanced time-frequency transform designed to handle data scarcity and expose an incipient deviation early—well ahead of later failure milestones.
+**Small-Sample Challenge:** Training relies on only 250 samples from the dataset. Rather than resorting to artificial data augmentation, we chose an advanced time-frequency transform designed to handle data scarcity and expose an incipient deviation early, well ahead of later failure milestones (frame 540).
 
 **Smoothing:** Following Phase II, a sliding window of 3 or 5 frames is applied across the dataset to mitigate frame-to-frame fluctuations from 10-minute acquisition intervals. The model was successfully trained and evaluated on 980 super-frames with f5 = 5 frames, and this parameter can be modified directly at the top of the script.
 
@@ -86,15 +86,11 @@ Rather than "zooming" into a narrow frequency band like in Phase II, it relies o
 
 Coming from a math and signal processing background rather than domain-specific bearing diagnostics, the first naive instinct when seeing all those spectral peaks is to look at cross-correlation—including phase.
 
-A rotating bearing generates vibration signatures structured around discrete spectral lines and harmonics tied to shaft speed and defect kinematics. Under healthy operating conditions at a roughly constant rotational speed, the structural relationships—both magnitude coupling and phase coherence—between these spectral lines remain stable. Computing cross-covariance across frequency sub-bands captures those inter-harmonic interactions directly while producing a dense `256 × 256` two-channel representation (magnitude and unwrapped phase) that populates the image grid much more richly than a standard STFT alone, making subtle early deviations far easier for a convolutional autoencoder and **CUSUM** detector to catch.
+A rotating bearing generates vibration signatures structured around discrete spectral lines and harmonics tied to shaft speed and defect kinematics. Under healthy operating conditions at a roughly constant rotational speed, the structural relationships, both magnitude coupling and phase coherence, between these spectral lines remain stable. Computing cross-covariance across frequency sub-bands captures those inter-harmonic interactions directly while producing a dense `256 × 256` two-channel representation (magnitude and unwrapped phase) that populates the image grid much more richly than a standard STFT alone, making subtle early deviations far easier for a convolutional autoencoder and **CUSUM** detector to catch.
 
 Because the pipeline reconstructs the feature representation rather than inverting back to the raw time-domain waveform, feature transforms do not need to be restricted to invertible or classical bases such as a standard STFT or CWT. This freedom allows experimenting with custom transforms tailored to early deviation detection. Combining sub-band cross-covariance to track structural shifts and phase drifts while densely populating the autoencoder input grid is one effective solution. But many related transforms can be designed in the same spirit.
 
 Finally, AI is very flexible when fed dense, structured representations that expose subtle magnitude and phase relationships hard to capture with purely deterministic rules. Rather than relying on hand-crafted thresholds alone, the network learns what healthy structure looks like across the grid and highlights early deviations that might otherwise go unnoticed.
-
-**Related Literature & Conceptual Context:**
-* **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
-* **Spectral Correlation & Cyclostationarity in Bearing Diagnostics:** R. B. Randall, J. Antoni, and S. Chobsaard, *"The relationship between spectral correlation and envelope analysis in the diagnostics of bearing faults and other cyclostationary machine signals,"* *Mechanical Systems and Signal Processing* (MSSP), Sept. 2001 (DOI: `10.1006/mssp.2001.1415`).
 
 ---
 
@@ -104,7 +100,6 @@ Finally, AI is very flexible when fed dense, structured representations that exp
 * **Sustained Precursor Streak:** Immediately followed by a continuous **30-frame** alarm streak across **super-frames 351–380**, clearly preceding macroscopic failure.
 * **Severe Escalation:** Secondary persistent escalation confirmed at **super-frame 536+**.
 * **Magnitude Smoothing (`256 × 256` Gaussian Blur):** Applying a light 2D Gaussian blur (`sigma ≈ 0.8`) to the assembled `log10` magnitude blocks yields a flat, steady CUSUM plateau strictly above threshold from **super-frames 342 to 370**.
-
 
 ### 3. Results
 
@@ -136,7 +131,8 @@ Comparison with a 256x256 STFT
 
 **Standard STFT vs. `cC-STFT` Representation**
 
-Across a 5-frame super-frame, the vibration regime remains largely quasi-stationary: a standard **STFT** therefore displays nearly identical horizontal bands repeated across the time axis, offering limited structural contrast beyond static spectral energy. By contrast, **`cC-STFT`** projects cross-covariances across spectral sub-bands (`cov12`, `cov13`, `cov14`, `cov23`), exposing rich inter-band coupling patterns in both log-magnitude and unwrapped phase, turning repetitive time-frequency slices into a structured 2D signature highly sensitive to subtle phase and harmonic decoherence.
+Across a 5-frame super-frame, the vibration regime remains largely quasi-stationary: a standard **STFT** therefore displays nearly identical horizontal bands repeated across the time axis, offering limited structural contrast beyond static spectral energy. 
+By contrast, **`cC-STFT`** projects cross-covariances across spectral sub-bands (`cov12`, `cov13`, `cov14`, `cov23`), exposing rich inter-band coupling patterns in both log-magnitude and unwrapped phase, turning repetitive time-frequency slices into a structured 2D signature highly sensitive to subtle phase and harmonic decoherence.
 
 
 #### Reconstruction MSE on Test Set
@@ -173,15 +169,11 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 * **Later escalation:** A second sustained alarm sequence begins at super-frame **536** and continues past **543**.
 
 
-
-
 1. **Signal Acquisition & Framing:** Vibration time-series segmented into fixed windows and averaged over sliding super-frames to mitigate inter-frame variance across 10-minute intervals.
 2. **Custom Time-Frequency Representation:** Computation of `256 × 256` covariance magnitude and unwrapped phase maps.
 3. **Strict Chronological Split & Scaling:** `Train / Val / Test` split enforced **before** feature scaling; scalers fitted exclusively on healthy `X_train_raw`.
 4. **2D Convolutional Autoencoder:** Unsupervised reconstruction of healthy time-frequency patterns; frame-wise MSE computed across the full run-to-failure trajectory.
 5. **CUSUM Change-Point Calibration:** Thresholding and persistence logic calibrated solely on `val_mse` to suppress transient false alarms while locking onto early degradation.
-
-
 
 ---
 
@@ -200,6 +192,13 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 * **Reference Notebook:** `NASA_Bearing_cC_STFT_f5_Wiener_4bands_v5.ipynb` 
 * **Saved Models:** `cae_256` checkpoints (`v50`–`v53`) and `cae_128` (`128 × 128` compact variant)
 * **Figures:** Reconstruction MSE envelope (`[p5, p95]`), unilateral CUSUM detection curve, and `256 × 256` `cC-STFT` magnitude/phase maps (`figures/`)
+
+
+
+## Related Literature & Conceptual Context:
+
+* **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
+* **Spectral Correlation & Cyclostationarity in Bearing Diagnostics:** R. B. Randall, J. Antoni, and S. Chobsaard, *"The relationship between spectral correlation and envelope analysis in the diagnostics of bearing faults and other cyclostationary machine signals,"* *Mechanical Systems and Signal Processing* (MSSP), Sept. 2001 (DOI: `10.1006/mssp.2001.1415`).
 
 ---
 
