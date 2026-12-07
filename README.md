@@ -115,7 +115,7 @@ This section summarizes the key visual and quantitative results obtained from th
 The following image shows a representative cC-STFT matrix (magnitude + phase) from a super-frame (or surframe) in the healthy zone. Note in each block, the symmetry with respect to the main diagonal, a natural property arising from the real-valued input signal and the Hermitian symmetry of its Fourier transform.
 
 <div style="text-align: center;">
-<img src="pictures/4CrosCov_STFT_illustration.png" alt="Example cCSTFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+<img src="pictures/Scaled_cC_STFT_example.png" alt="Example cCSTFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
 <i>Figure 1: Example of a precomputed cC-STFT transform (256×256×2) from a surframe 510.</i>
@@ -126,7 +126,7 @@ The following image shows a representative cC-STFT matrix (magnitude + phase) fr
 The reconstruction error (MSE per surframe) on the test portion (frames 300–800) shows a clear early deviation starting around frame 460–470, with a strong and sustained excursion above the threshold.
 
 <div style="text-align: center;">
-<img src="pictures/reconstruction_MSE.png" alt="MSE Reconstruction" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+<img src="pictures/reconstruction_MSE_v54.png" alt="MSE Reconstruction" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
 <i>Figure 2: MSE per surframe on train set and test set (300–800), <br> with P15/P85 healthy band (green) and early persistent deviation at ~460–470</i>
@@ -138,7 +138,7 @@ The reconstruction error (MSE per surframe) on the test portion (frames 300–80
 CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~340–470, providing a robust statistical alarm signal well before traditional metrics.
 
 <div style="text-align: center;">
-<img src="pictures/CUSUM.png" alt="CUSUM on MSE" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+<img src="pictures/CUSUM_MSE_v54.png" alt="CUSUM on MSE" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
 <i>Figure 3: CUSUM on MSE per surframe, showing early and persistent alarm at ~351-380.</i>
