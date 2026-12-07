@@ -65,7 +65,7 @@ In Phase III, we extend our physics-informed signal processing framework to **NA
 **update, December 2026**
 
 This Phase III completes the early bearing fault detection cycle. <br> 
-Rather than "zooming" into a narrow frequency band like in Phase II, it relies on a global transform built on frequency-band subbanding across the full spectrum (every 128 points), auto-covariance and selected cross-covariance computations across sub-bands, and the assembly of 4 covariance blocks into two 256 × 256 matrices (magnitude and phase). <br>
+Rather than "zooming" into a narrow frequency band like in Phase II, it relies on a global transform built on frequency-band subbanding across the full spectrum (every 128 points), selected cross-covariance computations across sub-bands, and the assembly of 4 covariance blocks into two 256 × 256 matrices (magnitude and phase). <br>
 **The methodology is open and shared.**
 
 **Small-Sample Challenge:** Training relies on only 250 samples from the dataset. Rather than resorting to artificial data augmentation, we chose an advanced time-frequency transform designed to handle data scarcity and expose an incipient deviation early—well ahead of later failure milestones.
