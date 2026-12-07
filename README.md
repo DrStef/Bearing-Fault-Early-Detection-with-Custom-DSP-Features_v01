@@ -119,9 +119,24 @@ The following image shows a representative cC-STFT matrix (magnitude + phase) fr
 <img src="pictures/Scaled_cC_STFT_example.png" alt="Example cCSTFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
-<i>Figure 1: Example of a precomputed cC-STFT transform (256×256×2) from a surframe 510.</i>
+<i>Example of a precomputed cC-STFT transform (256×256×2) from a surframe 510.</i>
 </div>
 </div>
+
+Comparison with a 256x256 STFT
+
+<div align="center">
+<div style="text-align: center;">
+<img src="Scaled_STFT_example.png" alt="Example STFT matrix (magnitude + phase)" width="70%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
+</div>
+<div style="text-align: center;">
+<i>Example of a scaled STFT transform (256×256×2) from a surframe.</i>
+</div>
+</div>
+
+**Standard STFT vs. `cC-STFT` Representation**
+
+Across a 5-frame super-frame, the vibration regime remains largely quasi-stationary: a standard **STFT** therefore displays nearly identical horizontal bands repeated across the time axis, offering limited structural contrast beyond static spectral energy. By contrast, **`cC-STFT`** projects cross-covariances across spectral sub-bands (`cov12`, `cov13`, `cov14`, `cov23`), exposing rich inter-band coupling patterns in both log-magnitude and unwrapped phase, turning repetitive time-frequency slices into a structured 2D signature highly sensitive to subtle phase and harmonic decoherence.
 
 
 #### Reconstruction MSE on Test Set
@@ -133,7 +148,7 @@ The reconstruction error (MSE per surframe) on the test portion (frames 300–80
 <img src="pictures/reconstruction_MSE_v54.png" alt="MSE Reconstruction" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
-<i>Figure 2: MSE per surframe on train set and test set (300–800), <br> with P15/P85 healthy band (green) and early persistent deviation at ~460–470</i>
+<i>MSE per surframe on train set and test set (300–800), <br> with P15/P85 healthy band (green) and early persistent deviation at ~460–470</i>
 </div>
 </div>
 
@@ -146,7 +161,7 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 <img src="pictures/CUSUM_MSE_v54.png" alt="CUSUM on MSE" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
-<i>Figure 3: CUSUM on MSE per surframe, showing early and persistent alarm at ~351-380.</i>
+<i>CUSUM on MSE per surframe, showing early and persistent alarm at ~351-380.</i>
 </div>
 </div>
 
