@@ -6,6 +6,7 @@
 **Dr. Stéphane Dedieu** 
 <br>Applied Mathematics | Digital Signal Processing | ML  <br>
 Fall 2025 – January 2026  <br>
+Updated December 2026 (Phase III) <br> 
 <a href="https://www.linkedin.com/in/sdedieu/">
   <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" width="30" height="30">
 </a>
