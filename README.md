@@ -140,14 +140,14 @@ By contrast, **`cC-STFT`** projects cross-covariances across spectral sub-bands 
 
 #### Reconstruction MSE on Test Set
 
-The reconstruction error (MSE per surframe) on the test portion (frames 300–800) shows a clear early deviation starting around frame 460–470, with a strong and sustained excursion above the threshold.
+The reconstruction error (MSE per surframe) on the test portion (frames 300–800) shows a clear early deviation starting around frame 340–350, with a strong and sustained excursion above the threshold.
 
 <div align="center">
 <div style="text-align: center;">
 <img src="pictures/reconstruction_MSE_v54.png" alt="MSE Reconstruction" width="80%" style="border:1px solid #ccc; border-radius:8px; padding:5px;">
 </div>
 <div style="text-align: center;">
-<i>MSE per surframe on train set and test set (300–800), <br> with P15/P85 healthy band (green) and early persistent deviation at ~460–470</i>
+<i>MSE per surframe on train set and test set (300–800), <br> with P15/P85 healthy band (green) and early persistent deviation at ~350–380</i>
 </div>
 </div>
 
