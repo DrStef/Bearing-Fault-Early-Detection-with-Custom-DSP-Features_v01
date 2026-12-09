@@ -198,10 +198,14 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 
 ### 5. Related Work
 
+- **Fatemeh Studio** — *Predicting bearing failure before it happens – NASA IMS Bearing Anomaly Detection*  
+  [Website](https://fatemeh-studio.github.io/nasa-bearing-anomaly/) · [GitHub](https://github.com/fatemeh-studio/nasa-bearing-anomaly)  
+  Unsupervised anomaly detection on the three IMS run-to-failure tests using time-domain features and an Isolation Forest. Reports 53–80 hours of warning before failure with zero sustained false alarms on held-out healthy data (after careful threshold calibration and sustained-alert rules). Physics-informed spectral features correctly identify the fault type but do not significantly improve lead time.  **A very clean and well-documented baseline on the same dataset.**
+
 - **Cheng et al. (2018/2022)** — *A deep learning-based remaining useful life prediction approach for bearings* ([arXiv:1812.03315](https://arxiv.org/pdf/1812.03315)).  
   Supervised RUL estimation using Hilbert-Huang Transform to build a nonlinear degradation energy indicator (DEI), a CNN to map raw vibrations to the DEI, and ε-SVR for final RUL prediction. Validated on the PRONOSTIA (FEMTO) dataset.
-  
   In contrast, our work is unsupervised and focuses on early anomaly detection via STFT cross-covariance features and a convolutional autoencoder on the NASA IMS dataset (Set 2, Bearing 1).
+  
 - **Furkan Citil** — *NASA Bearing Dataset RUL Prediction* ([Kaggle notebook](https://www.kaggle.com/code/furkancitil/nasa-bearing-dataset-rul-prediction)).  
   High-scoring supervised RUL regression on the NASA IMS dataset. Includes results on Set 2 / Bearing 1, though the detection appears relatively late and no clear early pre-alarm threshold is reported.
 
