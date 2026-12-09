@@ -204,6 +204,9 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
   In contrast, our work is unsupervised and focuses on early anomaly detection via STFT cross-covariance features and a convolutional autoencoder on the NASA IMS dataset (Set 2, Bearing 1).
 - **Furkan Citil** — *NASA Bearing Dataset RUL Prediction* ([Kaggle notebook](https://www.kaggle.com/code/furkancitil/nasa-bearing-dataset-rul-prediction)).  
   High-scoring supervised RUL regression on the NASA IMS dataset. Includes results on Set 2 / Bearing 1, though the detection appears relatively late and no clear early pre-alarm threshold is reported.
+
+- **Yasir Abd** — *RUL NASA Bearing (Mean, RMS, Skewness, Kurtosis)* ([Kaggle notebook](https://www.kaggle.com/code/yasirabd/rul-nasa-bearing-mean-rms-skewness-kurtosis)).  
+  Extracts classical statistical features (mean, RMS, skewness, kurtosis) from the NASA IMS vibration signals and models the degradation process with a **Gaussian Mixture Hidden Markov Model (GMMHMM)**. Different covariance types (including full covariance) are explored. The resulting state sequence / likelihood is used as a health indicator for Remaining Useful Life (RUL) estimation.
 - 
 
 * **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
