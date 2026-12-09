@@ -199,9 +199,9 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 
 ### 5.  Conclusions (Set 2 / Bearing 1)
 
-The NASA IMS Set 2 vibration signals were first Wiener-denoised frame by frame, with the noise spectral density estimated from the early healthy phase (see [NASA_Bearing_Time_Series_and_Spectral_Analysis_v00.ipynb](https://github.com/DrStef/Bearing-Fault-Early-Detection-with-Custom-DSP-Features_v01/blob/main/NASA_Bearing_Time_Series_and_Spectral_Analysis_v00.ipynb)). Denoising improves the visibility of early defect-related structures.
+The NASA IMS Set 2 vibration signals were first Wiener-denoised frame by frame, with the noise spectral density estimated from the early healthy phase (see methodology and details in  [NASA_Bearing_Time_Series_and_Spectral_Analysis_v00.ipynb](https://github.com/DrStef/Bearing-Fault-Early-Detection-with-Custom-DSP-Features_v01/blob/main/NASA_Bearing_Time_Series_and_Spectral_Analysis_v00.ipynb)). Denoising improves the visibility of early defect-related structures. In particular, comparison of time-domain statistics (STD and kurtosis) shows that Wiener denoising lowers the healthy baseline and makes the rise around frame 540 sharper and more decisive, while preserving the transitional “blip” visible near frames 470–530.
 
-Using dense 256 × 256 two-channel STFT cross-covariance representations (log-magnitude + unwrapped phase) across frequency sub-bands, together with custom non-inverted time-frequency feature transforms, we train a Convolutional Autoencoder exclusively on 200 early healthy super-frames (no data augmentation). Reconstruction error is monitored with a unilateral CUSUM.
+In Phase III, using dense 256 × 256 two-channel STFT cross-covariance representations (log-magnitude + unwrapped phase) across frequency sub-bands, together with custom non-inverted time-frequency feature transforms, we train a Convolutional Autoencoder exclusively on 200 early healthy super-frames (no data augmentation). Reconstruction error is monitored with a unilateral CUSUM.
 
 Results on the NASA IMS Set 2 / Bearing 1 run:
 
