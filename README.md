@@ -102,7 +102,7 @@ Finally, AI is very flexible when fed dense, structured representations that exp
 * **Early Anomaly Onset:** Unilateral CUSUM triggers an initial early warning at **super-frame 345** (`343–345` across repeated runs).
 * **Sustained Precursor Streak:** Immediately followed by a continuous **30-frame** alarm streak across **super-frames 351–380**, clearly preceding macroscopic failure.
 * **Severe Escalation:** Secondary persistent escalation confirmed at **super-frame 536+**.
-* **Magnitude Smoothing (`256 × 256` Gaussian Blur):** Applying a light 2D Gaussian blur (`sigma ≈ 0.8`) to the assembled `log10` magnitude blocks yields a flat, steady CUSUM plateau strictly above threshold from **super-frames 342 to 370**.
+
 
 ### 3. Results
 
