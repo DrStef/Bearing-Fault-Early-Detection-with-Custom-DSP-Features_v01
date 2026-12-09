@@ -1,5 +1,6 @@
 <div align="center">
 <h1>Bearing Fault Early Detection with Custom DSP Features</h1>
+<h3>NASA IMS Dataset 2 – Bearing 1 (Outer Race Fault)</h3>
 </div>
 <br>
 
