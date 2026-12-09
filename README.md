@@ -233,6 +233,7 @@ If you plan to adapt or test these notebooks on your own vibration data, keep th
 
 1. **Constant Speed Assumption**  
    The Wiener noise floor and the sub-band cross-covariance (cC-STFT) features assume roughly constant rotational speed (2000 RPM in the NASA test rig). Variable speed or large load swings will smear the static frequency sub-bands and can generate false alarms.
+   *For variable-speed machines, techniques such as Computed Order Tracking (angular resampling) combined with adaptive noise-floor tracking (e.g. Minimum Statistics or MCRA) are typically required before applying similar spectral features.*
 
 2. **Healthy Baseline Requirement**  
    All autoencoders and Wiener filters are unsupervised and calibrated strictly on an initial “known healthy” window (e.g., the first 200–250 frames). Clean baseline data from a healthy machine state is required to fit the scalers and the noise profile.
