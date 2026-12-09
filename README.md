@@ -153,7 +153,7 @@ The reconstruction error (MSE per surframe) on the test portion (frames 300–80
 
 #### CUSUM on MSE for Anomaly Detection
 
-CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~340–470, providing a robust statistical alarm signal well before traditional metrics.
+CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~340–350, providing a robust statistical alarm signal well before traditional metrics.
 
 <div align="center">
 <div style="text-align: center;">
