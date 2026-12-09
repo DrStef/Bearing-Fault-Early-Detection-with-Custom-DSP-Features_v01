@@ -221,7 +221,6 @@ Results on the NASA IMS Set 2 / Bearing 1 run:
 These results demonstrate that early structural and phase-coherence shifts can be captured in a fully unsupervised manner. Further work will focus on reducing residual false alarms in the healthy regime while preserving the early sustained detection.
 
 Code and saved models are available in this repository.
-
 <br>
 
 ### 6. Practical Caveats
@@ -229,7 +228,7 @@ Code and saved models are available in this repository.
 If you plan to adapt or test these notebooks on your own vibration data, keep the following points in mind:
 
 1. **Constant Speed Assumption**  
-   The Wiener noise floor and the sub-band cross-covariance (cC-STFT) features assume roughly constant rotational speed (2000 RPM in the NASA test rig). Variable speed or large load swings will smear the static frequency sub-bands and can generate false alarms.
+   The Wiener noise floor and the sub-band cross-covariance (cC-STFT) features assume roughly constant rotational speed (2000 RPM in the NASA test rig). Variable speed or large load swings will smear the static frequency sub-bands and can generate false alarms. <br>
    *For variable-speed machines, techniques such as Computed Order Tracking (angular resampling) combined with adaptive noise-floor tracking (e.g. Minimum Statistics or MCRA) are typically required before applying similar spectral features.*
 
 2. **Healthy Baseline Requirement**  
