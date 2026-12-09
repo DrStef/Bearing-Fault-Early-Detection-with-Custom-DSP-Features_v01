@@ -196,8 +196,13 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 * **Figures:** Reconstruction MSE envelope (`[p5, p95]`), unilateral CUSUM detection curve, and `256 × 256` `cC-STFT` magnitude/phase maps (`figures/`)
 
 
+## Related Work
 
-## Related Literature & Conceptual Context:
+- **Cheng et al. (2018/2022)** — *A deep learning-based remaining useful life prediction approach for bearings* ([arXiv:1812.03315](https://arxiv.org/pdf/1812.03315)).  
+  Supervised RUL estimation using Hilbert-Huang Transform to build a nonlinear degradation energy indicator (DEI), a CNN to map raw vibrations to the DEI, and ε-SVR for final RUL prediction. Validated on the PRONOSTIA (FEMTO) dataset.  
+  In contrast, our work is unsupervised and focuses on early anomaly detection via STFT cross-covariance features and a convolutional autoencoder on the NASA IMS dataset (Set 2, Bearing 1).
+
+- 
 
 * **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
 * **Spectral Correlation & Cyclostationarity in Bearing Diagnostics:** R. B. Randall, J. Antoni, and S. Chobsaard, *"The relationship between spectral correlation and envelope analysis in the diagnostics of bearing faults and other cyclostationary machine signals,"* *Mechanical Systems and Signal Processing* (MSSP), Sept. 2001 (DOI: `10.1006/mssp.2001.1415`).
