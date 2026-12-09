@@ -196,12 +196,14 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 * **Figures:** Reconstruction MSE envelope (`[p5, p95]`), unilateral CUSUM detection curve, and `256 × 256` `cC-STFT` magnitude/phase maps (`figures/`)
 
 
-## Related Work
+### 5. Related Work
 
 - **Cheng et al. (2018/2022)** — *A deep learning-based remaining useful life prediction approach for bearings* ([arXiv:1812.03315](https://arxiv.org/pdf/1812.03315)).  
-  Supervised RUL estimation using Hilbert-Huang Transform to build a nonlinear degradation energy indicator (DEI), a CNN to map raw vibrations to the DEI, and ε-SVR for final RUL prediction. Validated on the PRONOSTIA (FEMTO) dataset.  
+  Supervised RUL estimation using Hilbert-Huang Transform to build a nonlinear degradation energy indicator (DEI), a CNN to map raw vibrations to the DEI, and ε-SVR for final RUL prediction. Validated on the PRONOSTIA (FEMTO) dataset.
+  
   In contrast, our work is unsupervised and focuses on early anomaly detection via STFT cross-covariance features and a convolutional autoencoder on the NASA IMS dataset (Set 2, Bearing 1).
-
+- **Furkan Citil** — *NASA Bearing Dataset RUL Prediction* ([Kaggle notebook](https://www.kaggle.com/code/furkancitil/nasa-bearing-dataset-rul-prediction)).  
+  High-scoring supervised RUL regression on the NASA IMS dataset. Includes results on Set 2 / Bearing 1, though the detection appears relatively late and no clear early pre-alarm threshold is reported.
 - 
 
 * **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
