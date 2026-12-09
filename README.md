@@ -132,7 +132,7 @@ Comparison with a 256x256 STFT
 </div>
 </div>
 
-**Standard STFT vs. `cC-STFT` Representation**
+**Standard `STFT` vs. `cC-STFT` Representation**
 
 Across a 5-frame super-frame, the vibration regime remains largely quasi-stationary: a standard **STFT** therefore displays nearly identical horizontal bands repeated across the time axis, offering limited structural contrast beyond static spectral energy. <br>
 By contrast, **`cC-STFT`** projects cross-covariances across spectral sub-bands (`cov12`, `cov13`, `cov14`, `cov23`), exposing rich inter-band coupling patterns in both log-magnitude and unwrapped phase, turning repetitive time-frequency slices into a structured 2D signature highly sensitive to subtle phase and harmonic decoherence.
