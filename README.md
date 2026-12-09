@@ -195,8 +195,21 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 * **Saved Models:** `cae_256` checkpoints (`v50`–`v53`) and `cae_128` (`128 × 128` compact variant)
 * **Figures:** Reconstruction MSE envelope (`[p5, p95]`), unilateral CUSUM detection curve, and `256 × 256` `cC-STFT` magnitude/phase maps (`figures/`)
 
+### 5. Conclusions (Set 2 / Bearing 1)
 
-### 5. Related Work
+Using dense 256 × 256 two-channel STFT cross-covariance representations (log-magnitude + unwrapped phase) across frequency sub-bands, together with custom non-inverted time-frequency feature transforms, we train a Convolutional Autoencoder exclusively on 200 early healthy super-frames (no data augmentation). Reconstruction error is monitored with a unilateral CUSUM.
+
+Results on the NASA IMS Set 2 / Bearing 1 run:
+
+- Occasional isolated (brief) false-alarm peaks appear in the healthy training and validation windows.
+- A **persistent pre-alarm** emerges in the test set: initial detection at super-frame 345-350, followed by a sustained 30-frame continuous alarm streak from 351 to 380, with a later escalation around frame 536.
+- With files recorded every 10 minutes, the sustained alarm at frames 351–380 corresponds to roughly **100 hours** before the end of the run (file 984), or approximately **50–70 hours** before the period where classical indicators (RMS, etc.) become clearly elevated (~700–800).
+
+These results demonstrate that early structural and phase-coherence shifts can be captured in a fully unsupervised manner. Further work will focus on reducing residual false alarms in the healthy regime while preserving the early sustained detection.
+
+Code and saved models are available in this repository.
+
+### 6. Related Work
 
 - **Fatemeh Studio** — *Predicting bearing failure before it happens – NASA IMS Bearing Anomaly Detection*  
   [Website](https://fatemeh-studio.github.io/nasa-bearing-anomaly/) · [GitHub](https://github.com/fatemeh-studio/nasa-bearing-anomaly)  
