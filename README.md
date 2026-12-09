@@ -172,7 +172,6 @@ CUSUM applied to the MSE sequence confirms a persistent deviation starting at ~3
 </div>
 </div>
 
-
 #### Summary of Key Detection Results
 
 * **Early onset:** First threshold crossing at super-frame **345**.
