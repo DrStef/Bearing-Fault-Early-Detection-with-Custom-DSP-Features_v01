@@ -214,7 +214,7 @@ These results demonstrate that early structural and phase-coherence shifts can b
 
 Code and saved models are available in this repository.
 
-<br><br>
+<br>
 
 ### 6. Practical Caveats
 
