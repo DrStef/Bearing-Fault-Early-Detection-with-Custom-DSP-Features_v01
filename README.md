@@ -227,7 +227,20 @@ These results demonstrate that early structural and phase-coherence shifts can b
 Code and saved models are available in this repository.
 <br><br>
 
-### 6. Related Work
+### 6. Practical Caveats
+
+If you plan to adapt or test these notebooks on your own vibration data, keep the following points in mind:
+
+1. **Constant Speed Assumption**  
+   The Wiener noise floor and the sub-band cross-covariance (cC-STFT) features assume roughly constant rotational speed (2000 RPM in the NASA test rig). Variable speed or large load swings will smear the static frequency sub-bands and can generate false alarms.
+
+2. **Healthy Baseline Requirement**  
+   All autoencoders and Wiener filters are unsupervised and calibrated strictly on an initial “known healthy” window (e.g., the first 200–250 frames). Clean baseline data from a healthy machine state is required to fit the scalers and the noise profile.
+
+3. **Persistence Logic is Mandatory**  
+   Even after Wiener denoising, brief transient spikes can still occur. Do not rely on a single threshold crossing. Use a persistence rule (such as the unilateral CUSUM streak logic requiring sustained crossings over multiple consecutive frames) to avoid unnecessary maintenance alerts.
+
+### 7. Related Work
 
 - **Fatemeh Studio** — *Predicting bearing failure before it happens – NASA IMS Bearing Anomaly Detection*  
   [Website](https://fatemeh-studio.github.io/nasa-bearing-anomaly/) · [GitHub](https://github.com/fatemeh-studio/nasa-bearing-anomaly)  
