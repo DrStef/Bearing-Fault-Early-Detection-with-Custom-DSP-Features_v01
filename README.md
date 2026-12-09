@@ -87,7 +87,7 @@ Rather than "zooming" into a narrow frequency band like in Phase II, it relies o
 
 #### Why Cross-Covariance Across Frequency Sub-Bands?
 
-Coming from a math and signal processing background rather than domain-specific bearing diagnostics, the first naive instinct when seeing all those spectral peaks is to look at cross-correlation—including phase.
+Coming from a math and signal processing background rather than domain-specific bearing diagnostics, the first naive instinct when seeing all those spectral peaks is to look at cross-correlation, including phase.
 
 A rotating bearing generates vibration signatures structured around discrete spectral lines and harmonics tied to shaft speed and defect kinematics. Under healthy operating conditions at a roughly constant rotational speed, the structural relationships, both magnitude coupling and phase coherence, between these spectral lines remain stable. Computing cross-covariance across frequency sub-bands captures those inter-harmonic interactions directly while producing a dense `256 × 256` two-channel representation (magnitude and unwrapped phase) that populates the image grid much more richly than a standard STFT alone, making subtle early deviations far easier for a convolutional autoencoder and **CUSUM** detector to catch.
 
