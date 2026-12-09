@@ -37,9 +37,9 @@ Time series analysis, spectral insights (FFT), Wiener denoising, LSTM on STD/kur
 Loading precomputed bTSTFT tensors, autoencoder training, MSE reconstruction, mse std scoring, and cusum for robust early detection.
 
 
-[PHASE I – Preliminary Activities](#phase-i---preliminary-activities)
+[PHASE I – NASA Bearing Datasets - Preliminary Activities](#phase-i---preliminary-activities)
 
-No Notebook
+**No Notebook**
 
 Phase I covers the initial exploration of the NASA IMS Bearing Dataset (Set 2), with exclusive focus on Bearing 1 (Channel 1, outer-race fault). Classical time-domain statistics (mean, STD, skewness, kurtosis) and frequency-domain analysis (FFT on 3-second super-frames) were computed across the 984 frames, revealing the emergence of fault-related sidebands around frame 540. Several baseline anomaly-detection methods were then evaluated, including LSTM, ARIMA, Prophet and Isolation Forest on STD, as well as both a simple Kalman filter on STD and a physics-based harmonic Kalman filter. These methods typically detected the defect between super-frames 525 and 615, with the harmonic Kalman filter also showing an early precursor around frames 460–470. These preliminary studies established the reference behavior of traditional indicators and motivated the later development of custom DSP features and denoising techniques.
 
