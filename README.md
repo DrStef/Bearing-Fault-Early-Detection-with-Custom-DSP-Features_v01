@@ -227,7 +227,9 @@ Code and saved models are available in this repository.
 
 - **Yasir Abd** — *RUL NASA Bearing (Mean, RMS, Skewness, Kurtosis)* ([Kaggle notebook](https://www.kaggle.com/code/yasirabd/rul-nasa-bearing-mean-rms-skewness-kurtosis)).  
   Extracts classical statistical features (mean, RMS, skewness, kurtosis) from the NASA IMS vibration signals and models the degradation process with a **Gaussian Mixture Hidden Markov Model (GMMHMM)**. Different covariance types (including full covariance) are explored. The resulting state sequence / likelihood is used as a health indicator for Remaining Useful Life (RUL) estimation.
-- 
+
+<br><br>
+Under review: 
 
 * **Modulation Signal Bispectrum (MSB) & Coupling Analysis:** F. Gu, T. Wang, A. Alwodai, X. Tian, Y. Shao, and A. D. Ball, *"A new method of accurate broken rotor bar diagnosis based on modulation signal bispectrum analysis of motor current signals,"* *Mechanical Systems and Signal Processing* (MSSP), Jan. 2015 (DOI: `10.1016/j.ymssp.2014.05.017`).
 * **Spectral Correlation & Cyclostationarity in Bearing Diagnostics:** R. B. Randall, J. Antoni, and S. Chobsaard, *"The relationship between spectral correlation and envelope analysis in the diagnostics of bearing faults and other cyclostationary machine signals,"* *Mechanical Systems and Signal Processing* (MSSP), Sept. 2001 (DOI: `10.1006/mssp.2001.1415`).
