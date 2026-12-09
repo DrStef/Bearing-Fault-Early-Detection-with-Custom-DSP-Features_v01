@@ -37,7 +37,7 @@ Time series analysis, spectral insights (FFT), Wiener denoising, LSTM on STD/kur
 Loading precomputed bTSTFT tensors, autoencoder training, MSE reconstruction, mse std scoring, and cusum for robust early detection.
 
 
-[PHASE I - Preliminary Activities]
+[PHASE I – Preliminary Activities](#phase-i---preliminary-activities)
 
 No Notebook
 
