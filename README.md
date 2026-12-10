@@ -263,6 +263,19 @@ Under review:
 *Note: Original conceptual design, DSP architecture, and experimental validation by the author; documentation and code structuring assisted by AI.*
 
 
+### 8. How to reproduce
+
+- Python ≥ 3.10
+- Main dependencies: `numpy`, `scipy`, `tensorflow` (or `torch` if you reimplement), `scikit-learn`
+- STFT parameters used: `nfft=1024`, `hop=512`, Hann window
+- Band slices: `b1=0:128`, `b2=128:256`, `b3=256:384`, `b4=384:512`
+- Healthy training window: frames 50–250 depending on run. 
+- Model: 2D Conv Autoencoder, input `256×256×2`, ~1.2M parameters
+
+Full notebook: [NASA_Bearing_cC_STFT_f5_Wiener_4bands_v5.ipynb](https://github.com/DrStef/Bearing-Fault-Early-Detection-with-Custom-DSP-Features_v01/blob/main/NASA_Bearing_cC_STFT_f5_Wiener_4bands_v5.ipynb)
+
+
+
 <br>
 <br>
 <br>
